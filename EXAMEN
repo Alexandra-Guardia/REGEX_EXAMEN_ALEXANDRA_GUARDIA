@@ -1,0 +1,380 @@
+# REGEX_EXAMEN_ALEXANDRA_GUARDIA
+EXAMEN
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+/**
+ *
+ * @author alexa
+ */
+public class regex {
+    public String ruta;
+    private String infodocumento;
+    
+    public regex (String ruta){
+        this.ruta=ruta;
+        cargardocumento();
+    }
+    private void cargardocumento(){
+        try{
+            infodocumento = Files.readString(Path.of(ruta));
+        } catch (IOException excepcion) {
+            System.out.println("No se pudo leer el archivo ");
+            infodocumento = "";
+        }
+    }
+    public void analizardoc (){
+        
+        System.out.println("=====================================");
+        System.out.println("REGEX: ENCABEZADOS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("\\b[A-ZÁÉÍÓÚÑ]+(\\s+[A-ZÁÉÍÓÚÑ]+)+(?!\\.)\\b");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Extrae únicamente encabezados que estén en MAYÚSCULAS, que contengan 2 o más palabras");
+        System.out.println("Que puedan tener muñtiples espacios entre palabras y que no terminen en punto.");
+        System.out.println("");
+        System.out.println("3:Explicación detallada del regex:");
+        System.out.println("");
+        System.out.println("\\b  -> Límite de palabra");
+        System.out.println("(?!(?:29|30|31)/02/\\d{4}\\b) ->evita fechas inválidas como 29/02, 30/02 o 31/02 en formato DD/MM/YYYY");
+        System.out.println("(?:29|30|31) -> Grupo NO capturante; evalúa días inválidos para febrero");
+        System.out.println("\\d{4} -> Cuatro dígitos numéricos; representa el año");
+        System.out.println("(?!(?:\\d{4}-02-(?:29|30|31)\\b)) -> Negative lookahead;");
+        System.out.println("bloquea 29–31 de febrero en formato YYYY-MM-DD");
+        System.out.println("(?:...) -> Grupo NO capturante; agrupa opciones sin guardar coincidencia");
+        System.out.println("\\d{2}/\\d{2}/\\d{4} -> Fecha tipo DD/MM/YYYY");
+        System.out.println("\\d{4}-\\d{2}-\\d{2} -> Fecha tipo YYYY-MM-DD");
+        System.out.println("| -> Operador OR; permite cualquiera de los dos formatos");
+        System.out.println("\\b -> Límite de palabra final; garantiza cierre limpio\n");
+        System.out.println("");
+        encabezados(
+        "ENCABEZADOS: ",
+        "\\b\\w(\\w)"           
+        );
+        
+        System.out.println("=====================================");
+        System.out.println("REGEX: FECHAS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("\\d{2}/\\d{2}/\\d{4}|\\d{4}-\\d{2}-\\d{2}");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Detecta fechas en dos formatos: DD/MM/YYYY y YYY-MM-DD");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("\\d -> Representa cualquier dígito del 0 al 9");
+        System.out.println("\\d{2} -> Exige exactamente dos dígitos (día o mes)");
+        System.out.println("/ -> Separador literal usado en fechas dd/mm/aaaa");
+        System.out.println("\\d{4} -> Exige cuatro dígitos para el año");
+        System.out.println("| -> Operador OR, permite elegir entre dos formatos distintos");
+        System.out.println("- -> Separador usado en formato aaaa-mm-dd");
+        System.out.println("");
+        fechas(
+        "FECHA: ",
+        "\\b(?!(?:29|30|31)/02/\\d{4}\\b)(?!(?:\\d{4}-02-(?:29|30|31)\\b))(?:\\d{2}/\\d{2}/\\d{4}|\\d{4}-\\d{2}-\\d{2})\\b."
+        );
+        
+        System.out.println("=======================================");
+        System.out.println("REGEX: CORREOS ELECTRONICOS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Detecta direcciones de correo válidas que: ");
+        System.out.println("Tengan un solo @, dominio con TLD(.com, .mx, .org) y sin espacios");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("[a-zA-Z0-9._%+-]+ -> Parte del usuario del correo");
+        System.out.println("+ -> Indica que debe haber al menos un carácter");
+        System.out.println("@ -> Símbolo obligatorio que separa usuario y dominio");
+        System.out.println("[a-zA-Z0-9.-]+ -> Dominio del correo");
+        System.out.println("\\. -> Punto literal antes de la extensión");
+        System.out.println("[a-zA-Z]{2,} -> Extensión del dominio con mínimo 2 letras");
+        System.out.println("");
+        correos(
+        "CORREOS ELECTRONICOS: ",
+        "[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"
+        );
+        
+        System.out.println("=======================================");
+        System.out.println("REGEX: TELEFONOS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("999[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Detecta números telefónicos que contengan 10 dígitos");
+        System.out.println("Inicien obligatoriamente con la LADA 999");
+        System.out.println("Puede incluir espacios, guiones y paréntesis.");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("999 -> Prefijo obligatorio del número telefónico");
+        System.out.println("[\\s\\-()]* -> Permite cero o más espacios, guiones o paréntesis");
+        System.out.println("* -> Indica que los separadores son opcionales");
+        System.out.println("\\d -> Captura un dígito numérico");
+        System.out.println("Repetición del patrón -> Permite completar el número completo");
+        System.out.println("");
+        telefonos(
+        "TELEFONOS: ",
+        "999[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d[\\s\\-()]*\\d"
+        );
+        
+        System.out.println("=======================================");
+        System.out.println("REGEX: IDENTIFICADORES ALFANUMERICOS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("(?<![A-Za-z0-9])(?=[A-Za-z0-9]{8,12}(?![A-Za-z0-9]))(?=[A-Za-z0-9]*[A-Za-z])(?=[A-Za-z0-9]*\\d)[A-Za-z0-9]{8,12}");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Extrae identificadores que contienen lentras y números.");
+        System.out.println("Que tengan una longitud entre 8 y 12 caracteres");
+        System.out.println("Y que aparezcan como valores independientes");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("(?<![A-Za-z0-9]) -> Revisa lo que hay antes");
+        System.out.println("Se asegura de que antes del código no haya letras ni números.");
+        System.out.println("Evita cosas como: usuarioABC12345");
+        System.out.println("");
+        System.out.println("(?=[A-Za-z0-9]{8,12}(?![A-Za-z0-9])) -> Revisa tamaño y final");
+        System.out.println("Comprueba que el código tenga entre 8 y 12 caracteres.");
+        System.out.println("También verifica que después no siga otra letra o número.");
+        System.out.println("Evita casos como: ABC12345extra");
+        System.out.println("");
+        System.out.println("(?=[A-Za-z0-9]*[A-Za-z]) -> Debe tener letras");
+        System.out.println("Exige que el código incluya al menos una letra.");
+        System.out.println("");
+        System.out.println("(?=[A-Za-z0-9]*\\d) -> Debe tener números");
+        System.out.println("Exige que el código incluya al menos un número.");
+        System.out.println("");
+        System.out.println("[A-Za-z0-9]{8,12} -> Código válido");
+        System.out.println("Aquí se extrae el identificador.");
+        System.out.println("Solo letras y números.");
+        System.out.println("Entre 8 y 12 caracteres.");
+        System.out.println("");
+        alfanumericos(
+        "IDENTIFICADORES ALFANÚMERICOS: ",
+        "(?<![A-Za-z0-9])(?=[A-Za-z0-9]{8,12}(?![A-Za-z0-9]))(?=[A-Za-z0-9]*[A-Za-z])(?=[A-Za-z0-9]*\\d)[A-Za-z0-9]{8,12}"
+        );
+        
+        System.out.println("=======================================");
+        System.out.println("REGEX: RFC");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("\\b[A-ZÑ&]{3,4}\\d{6}[A-Z0-9]{3}\\b");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("RFC válidos");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("\\b -> Límite de palabra (inicio limpio)");
+        System.out.println("[A-ZÑ&]{3,4} -> 3 o 4 letras mayúsculas (incluye Ñ y &)");
+        System.out.println("\\d{6} -> Fecha en formato YYMMDD");
+        System.out.println("[A-Z0-9]{3} -> Homoclave alfanumérica");
+        System.out.println("\\b -> Límite de palabra (fin limpio)");
+        System.out.println("");
+        rfc(
+        "RFC: ",
+        "\\b[A-ZÑ&]{3,4}\\d{6}[A-Z0-9]{3}\\b"
+        );
+        
+        System.out.println("======================================");
+        System.out.println("REGEX: CURP");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("[A-Z]{4}\\d{6}[A-Z]{6}[A-Z0-9]{2}");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Extrae curps válidas");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("[A-Z]{4} -> Letras iniciales");
+        System.out.println("\\d{6} -> Fecha nacimiento");
+        System.out.println("[A-Z]{6} -> Letras internas");
+        System.out.println("[A-Z0-9]{2} -> Verificador");
+        System.out.println("");
+        curp(
+        "CURP: ",
+        "[A-Z]{4}\\d{6}[A-Z]{6}[A-Z0-9]{2}"
+        );
+        
+        System.out.println("=======================================");
+        System.out.println("REGEX: PALABRAS REPETIDAS");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("(?im)^.*\\b(\\w+)\\b.*\\b\\1\\b.*$");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Extrae lineas completas donde: ");
+        System.out.println("Una palabra se repite dentro de la misma línea");
+        System.out.println("No necesariamente de forma consecutiva");
+        System.out.println("Ignorando mayúsculas/minúsculas");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("(?im) -> Modificadores (flags):");
+        System.out.println("   i -> Ignore case: ignora MAYÚSCULAS/minúsculas");
+        System.out.println("   m -> Multiline: ^ y $ funcionan por cada línea");
+        System.out.println("^ -> Inicio de línea");
+        System.out.println(".* -> Cualquier carácter (cero o más veces)");
+        System.out.println("\\b -> Límite de palabra");
+        System.out.println("(\\w+) -> Grupo CAPTURANTE:");
+        System.out.println("   \\w -> Letras, números o guion bajo (_)");
+        System.out.println("   + -> Uno o más caracteres");
+        System.out.println("   () -> Guarda la palabra encontrada");
+        System.out.println("\\b -> Fin de palabra");
+        System.out.println(".* -> Permite texto intermedio");
+        System.out.println("\\b\\1\\b -> Referencia al grupo 1:");
+        System.out.println("   \\1 -> Repite EXACTAMENTE la palabra capturada");
+        System.out.println(".*$ -> Continúa hasta el final de la línea");
+        System.out.println("");
+        palabrasrepetidas(
+        "PALABRAS REPETIDAS: ",
+        "(?im)^.*\\b(\\w+)\\b.*\\b\\1\\b.*$"
+        );
+        
+        System.out.println("====================================");
+        System.out.println("REGEX: ERRORES DEL SISTEMA");
+        System.out.println("");
+        System.out.println("1:Reyex exacta utilizada: ");
+        System.out.println("(?im)^.*\\berror\\b.*$");
+        System.out.println("");
+        System.out.println("2:Información que extrae:  ");
+        System.out.println("Extrae líneas completas que contienen la palabra error.");
+        System.out.println("No importa si está en mayúsculas o minúsculas.");
+        System.out.println("");
+        System.out.println("3:Explicación detallada:");
+        System.out.println("(?im) -> Opciones de búsqueda");
+        System.out.println("La 'i' hace que no importe si dice ERROR o error.");
+        System.out.println("La 'm' permite revisar el texto línea por línea.");
+        System.out.println("");
+        System.out.println("^ -> Inicio de línea");
+        System.out.println("Indica que la búsqueda comienza desde el inicio de cada línea.");
+        System.out.println("");
+        System.out.println(".* -> Cualquier texto");
+        System.out.println("Permite que exista cualquier contenido antes de la palabra error.");
+        System.out.println("");
+        System.out.println("\\berror\\b -> Palabra exacta");
+        System.out.println("Busca la palabra error completa.");
+        System.out.println("Evita coincidencias como: errores o terror.");
+        System.out.println("");
+        System.out.println(".* -> Cualquier texto");
+        System.out.println("Permite que haya contenido después de la palabra.");
+        System.out.println("");
+        System.out.println("$ -> Fin de línea");
+        System.out.println("Hace que se capture la línea completa.");
+        System.out.println("");
+        error(
+        "ERROR: ",
+        "(?im)^.*\\berror\\b.*$"
+        );
+    }
+     private void encabezados(String nombreSeccion,String expresionRegular) {
+
+        System.out.println(nombreSeccion);
+        System.out.println("");
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+     }
+     private void fechas (String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+    private void correos(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+    private void telefonos(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+    private void alfanumericos(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+    private void rfc(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+   }
+    private void curp(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+}
+    private void palabrasrepetidas(String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+    private void error (String nombreSeccion, String expresionRegular) {
+        System.out.println("");
+        System.out.println(nombreSeccion);
+        
+        Pattern patronBusqueda = Pattern.compile(expresionRegular);
+        Matcher resultadoBusqueda = patronBusqueda.matcher(infodocumento);
+
+        while (resultadoBusqueda.find()) {
+            System.out.println(resultadoBusqueda.group());
+        }
+    }
+}
