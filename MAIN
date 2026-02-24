@@ -1,0 +1,22 @@
+
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+
+/**
+ *
+ * @author alexa
+ */
+public class main {
+    public static void main(String[] args) {
+
+        regex analizadorRegex = new regex("C:\\Users\\alexa\\Downloads\\texto_maestro.txt");
+        System.setOut(new PrintStream(System.out,true, StandardCharsets.UTF_8));
+        analizadorRegex.analizardoc();
+    }
+   
+}
